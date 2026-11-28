@@ -7,7 +7,6 @@ import { ProductCard } from '../components/ProductCard';
 interface ShopPageProps {
   initialCategory?: Category | 'All';
   onlyNewArrivals?: boolean;
-  initialCapsule?: string;
   onSelectProduct: (slug: string) => void;
 }
 
@@ -16,14 +15,12 @@ type SortOption = 'featured' | 'price-asc' | 'price-desc';
 export const ShopPage: React.FC<ShopPageProps> = ({
   initialCategory = 'All',
   onlyNewArrivals = false,
-  initialCapsule = 'All',
   onSelectProduct,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<Category | 'All'>(
     initialCategory
   );
   const [newArrivalsOnly, setNewArrivalsOnly] = useState<boolean>(onlyNewArrivals);
-  const [selectedCapsule, setSelectedCapsule] = useState<string>(initialCapsule);
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortOption>('featured');
 
@@ -37,29 +34,27 @@ export const ShopPage: React.FC<ShopPageProps> = ({
       if (newArrivalsOnly && !product.isNewArrival) {
         return false;
       }
-      if (selectedCapsule !== 'All' && product.capsule !== selectedCapsule) {
-        return false;
-      }
       if (query) {
-        const haystack = `${product.name} ${product.category} ${product.colorway} ${product.summary} ${product.material}`.toLowerCase();
+        const haystack = `${product.name} ${product.category} ${product.colorway} ${product.summary}`.toLowerCase();
         if (!haystack.includes(query)) return false;
       }
       return true;
     });
 
     if (sortBy === 'price-asc') {
-      return [...list].sort((a, b) => a.priceOMR - b.priceOMR);
+      return [...list].sort(
+        (a, b) => (a.priceOMR ?? Infinity) - (b.priceOMR ?? Infinity)
+      );
     }
     if (sortBy === 'price-desc') {
-      return [...list].sort((a, b) => b.priceOMR - a.priceOMR);
+      return [...list].sort((a, b) => (b.priceOMR ?? -1) - (a.priceOMR ?? -1));
     }
     return list;
-  }, [selectedCategory, newArrivalsOnly, selectedCapsule, searchQuery, sortBy]);
+  }, [selectedCategory, newArrivalsOnly, searchQuery, sortBy]);
 
   const resetFilters = () => {
     setSelectedCategory('All');
     setNewArrivalsOnly(false);
-    setSelectedCapsule('All');
     setSearchQuery('');
     setSortBy('featured');
   };
@@ -71,10 +66,10 @@ export const ShopPage: React.FC<ShopPageProps> = ({
         <div className="pb-10 border-b border-[#EAE8E2]/10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
             <p className="font-mono text-xs tracking-[0.18em] text-[#666666] uppercase">
-              {newArrivalsOnly ? 'Latest Release' : 'Full Catalogue'}
+              {newArrivalsOnly ? 'Drop 1 · New Arrivals' : 'Drop 1 · Full Catalogue'}
             </p>
             <h1 className="mt-2 font-display text-5xl sm:text-6xl font-extrabold tracking-[0.04em] text-[#EAE8E2]">
-              {newArrivalsOnly ? 'NEW ARRIVALS' : 'ARCHIVE & DROPS'}
+              {newArrivalsOnly ? 'DROP 1 — NEW ARRIVALS' : 'DROP 1 ARCHIVE'}
             </h1>
           </div>
 
@@ -108,37 +103,23 @@ export const ShopPage: React.FC<ShopPageProps> = ({
             })}
           </div>
 
-          {/* Secondary Filter Controls: New Arrivals, Capsule, Search, Sort */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                aria-pressed={newArrivalsOnly}
-                onClick={() => setNewArrivalsOnly((prev) => !prev)}
-                className={`min-h-[40px] px-4 py-2 text-xs font-mono tracking-[0.08em] uppercase border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  newArrivalsOnly
-                    ? 'bg-[#EAE8E2] text-[#080808] border-[#EAE8E2]'
-                    : 'bg-[#080808] text-[#A7A7A7] border-[#EAE8E2]/15 hover:text-[#EAE8E2]'
-                }`}
-              >
-                New Arrivals Only
-              </button>
-
-              <select
-                aria-label="Filter by capsule drop"
-                value={selectedCapsule}
-                onChange={(e) => setSelectedCapsule(e.target.value)}
-                className="min-h-[40px] px-3.5 py-2 bg-[#151515] border border-[#EAE8E2]/15 text-xs text-[#EAE8E2] focus:outline-none focus:border-[#EAE8E2]"
-              >
-                <option value="All">All Capsules</option>
-                <option value="Drop 01 · Al Hajar Concrete">Drop 01 · Al Hajar Concrete</option>
-                <option value="Drop 02 · Nocturne Utility">Drop 02 · Nocturne Utility</option>
-              </select>
-            </div>
+          {/* Secondary Filter Controls: New Arrivals, Search, Price Sort */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <button
+              type="button"
+              aria-pressed={newArrivalsOnly}
+              onClick={() => setNewArrivalsOnly((prev) => !prev)}
+              className={`min-h-[40px] px-4 py-2 text-xs font-mono tracking-[0.08em] uppercase border transition-colors whitespace-nowrap shrink-0 self-start cursor-pointer ${
+                newArrivalsOnly
+                  ? 'bg-[#EAE8E2] text-[#080808] border-[#EAE8E2]'
+                  : 'bg-[#080808] text-[#A7A7A7] border-[#EAE8E2]/15 hover:text-[#EAE8E2]'
+              }`}
+            >
+              New Arrivals Only
+            </button>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              {/* Search Box */}
-              <div className="relative flex-1 sm:w-64">
+              <div className="relative w-full sm:w-64">
                 <Search
                   className="w-4 h-4 text-[#666666] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                   aria-hidden="true"
@@ -147,8 +128,8 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search silhouettes, fabric..."
-                  aria-label="Search products"
+                  placeholder="Search silhouettes..."
+                  aria-label="Search Drop 1 pieces"
                   className="w-full min-h-[40px] pl-10 pr-8 py-2 bg-[#151515] border border-[#EAE8E2]/15 text-xs text-[#EAE8E2] placeholder:text-[#666666] focus:outline-none focus:border-[#EAE8E2]"
                 />
                 {searchQuery && (
@@ -163,7 +144,6 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                 )}
               </div>
 
-              {/* Sort Control */}
               <select
                 aria-label="Sort products"
                 value={sortBy}
@@ -185,7 +165,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               NO PIECES MATCH THIS FILTER
             </p>
             <p className="mt-2 text-sm text-[#A7A7A7]">
-              Adjust your category, capsule, or search query to view the full archive.
+              Adjust your category or search query to view all Drop 1 pieces.
             </p>
             <button
               type="button"

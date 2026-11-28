@@ -12,7 +12,7 @@ interface HomePageProps {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
-  const featuredProducts = PRODUCTS.filter((p) => p.isFeatured).slice(0, 6);
+  const featuredProducts = PRODUCTS.filter((p) => p.isFeatured);
 
   return (
     <div className="bg-[#080808] text-[#EAE8E2]">
@@ -21,13 +21,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         {/* Background Campaign Photography */}
         <div className="absolute inset-0">
           <ResilientImage
-            src="/src/assets/images/hero_rogue_skeleton_street_1795890087811.jpg"
-            alt="RØGUE Drop 01 hooded skeleton figure with layered silver chains, oversized black hoodie, and baggy distressed denim leaning against concrete pillar"
+            src="/src/assets/images/hero_rogue_skeleton_drop1_1795893110052.jpg"
+            alt="RØGUE Drop 1 hooded skeleton wearing the Gothic Flame zip-up hoodie and Spider wide-leg sweatpants inside brutalist Oman architecture"
             loading="eager"
-            fallbackLabel="RØGUE Campaign"
+            fallbackLabel="RØGUE Drop 1"
             className="w-full h-full object-cover object-center scale-[1.01]"
           />
-          {/* Measured multi-stop scrim + radial spotlight for contrast */}
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/55 to-[#080808]/35"
@@ -47,7 +46,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="font-mono text-xs tracking-[0.22em] text-[#A7A7A7] uppercase mb-4"
             >
-              Muscat, Oman · Drop 01 & 02
+              Muscat, Oman · Drop 1
             </motion.p>
 
             <motion.h1
@@ -70,8 +69,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   REJECT THE ORDINARY.
                 </p>
                 <p className="text-sm text-[#A7A7A7] leading-relaxed">
-                  Underground luxury streetwear engineered in small numbered runs.
-                  Heavyweight 320–360 GSM cotton, mineral washes, and raw architectural silhouettes.
+                  Underground streetwear conceived in Oman. Drop 1 introduces
+                  architectural oversized silhouettes built for raw street presence.
                 </p>
               </div>
 
@@ -81,7 +80,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   onClick={() => onNavigate({ page: 'shop', initialCategory: 'All' })}
                   className="inline-flex items-center gap-3 min-h-[48px] px-7 py-3.5 bg-[#EAE8E2] hover:bg-[#A7A7A7] text-[#080808] text-xs font-bold tracking-[0.14em] uppercase transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EAE8E2]"
                 >
-                  <span className="whitespace-nowrap">Shop the Collection</span>
+                  <span className="whitespace-nowrap">Explore Drop 1</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </MagneticButton>
               </div>
@@ -90,12 +89,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 2. Featured Collection Grid */}
+      {/* 2. Drop 1 Lineup Grid */}
       <section className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 py-20 lg:py-28">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-10 border-b border-[#EAE8E2]/10">
           <div>
             <p className="font-mono text-xs tracking-[0.18em] text-[#666666] uppercase">
-              01. Curated Release
+              01. Drop 1 Lineup
             </p>
             <h2 className="mt-2 font-display text-4xl sm:text-5xl font-bold tracking-[0.04em] text-[#EAE8E2]">
               THE UNIFORM OF DEFIANCE
@@ -107,7 +106,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             onClick={() => onNavigate({ page: 'shop', initialCategory: 'All' })}
             className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.12em] uppercase text-[#EAE8E2] hover:text-[#A7A7A7] transition-colors cursor-pointer self-start sm:self-auto whitespace-nowrap shrink-0"
           >
-            <span>View Full Catalogue</span>
+            <span>View Full Drop 1</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
@@ -134,77 +133,30 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 3. Brand Manifesto Split Section */}
+      {/* 3. Brand Manifesto Section */}
       <section className="border-t border-[#EAE8E2]/10 bg-[#151515]/50">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 py-20 lg:py-28">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
-            {/* Editorial Portrait */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-6 overflow-hidden border border-[#EAE8E2]/10 bg-[#151515]"
+              className="lg:col-span-6 space-y-6"
             >
-              <ResilientImage
-                src="/src/assets/images/manifesto_rogue_stilllife_1795799490371.jpg"
-                alt="RØGUE heavyweight streetwear garments and steel hardware arranged on a concrete monolith"
-                fallbackLabel="RØGUE Manifesto"
-                className="w-full h-full min-h-[420px] lg:h-full object-cover"
-              />
-            </motion.div>
+              <p className="font-mono text-xs tracking-[0.18em] text-[#666666] uppercase">
+                02. Brand Ethos
+              </p>
+              <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[0.95] tracking-[0.03em] text-[#EAE8E2]">
+                WE WERE NEVER MADE TO FIT IN.
+              </h2>
+              <p className="text-base text-[#A7A7A7] leading-relaxed max-w-xl">
+                Born in Muscat between brutalist stone and late-night asphalt, RØGUE
+                dismantles disposable fashion. Drop 1 defines our foundation—bold
+                proportions, dark monochrome discipline, and zero compromise.
+              </p>
 
-            {/* Manifesto Text & Craft Specs */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-6 flex flex-col justify-between py-2"
-            >
-              <div>
-                <p className="font-mono text-xs tracking-[0.18em] text-[#666666] uppercase">
-                  02. Brand Ethos
-                </p>
-                <h2 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[0.95] tracking-[0.03em] text-[#EAE8E2]">
-                  WE WERE NEVER MADE TO FIT IN.
-                </h2>
-                <p className="mt-6 text-base text-[#A7A7A7] leading-relaxed max-w-xl">
-                  Born in Muscat between brutalist stone and late-night asphalt, RØGUE
-                  dismantles disposable fashion. Every garment is cut for deliberate
-                  presence—oversized blocks, mineral-aged textures, and industrial hardware
-                  that refuse to whisper.
-                </p>
-              </div>
-
-              <div className="mt-10 border-t border-[#EAE8E2]/10 divide-y divide-[#EAE8E2]/10">
-                <div className="py-4 flex items-baseline justify-between gap-4">
-                  <span className="text-xs font-mono uppercase tracking-[0.12em] text-[#666666]">
-                    Fabric Weight
-                  </span>
-                  <span className="text-sm text-[#EAE8E2] font-mono tabular-nums">
-                    300 — 360 GSM Combed Cotton
-                  </span>
-                </div>
-                <div className="py-4 flex items-baseline justify-between gap-4">
-                  <span className="text-xs font-mono uppercase tracking-[0.12em] text-[#666666]">
-                    Finishing
-                  </span>
-                  <span className="text-sm text-[#EAE8E2]">
-                    Enzyme & Mineral Garment Dye
-                  </span>
-                </div>
-                <div className="py-4 flex items-baseline justify-between gap-4">
-                  <span className="text-xs font-mono uppercase tracking-[0.12em] text-[#666666]">
-                    Origin
-                  </span>
-                  <span className="text-sm text-[#EAE8E2]">
-                    Designed in Muscat, Oman
-                  </span>
-                </div>
-              </div>
-
-              <div className="mt-10">
+              <div className="pt-4">
                 <button
                   type="button"
                   onClick={() => onNavigate({ page: 'about' })}
@@ -213,6 +165,47 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   <span>Read Brand Story</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6 border-t border-[#EAE8E2]/10 divide-y divide-[#EAE8E2]/10"
+            >
+              <div className="py-5 flex items-baseline justify-between gap-4">
+                <span className="text-xs font-mono uppercase tracking-[0.12em] text-[#666666]">
+                  Current Release
+                </span>
+                <span className="text-sm text-[#EAE8E2] font-mono uppercase">
+                  Drop 1
+                </span>
+              </div>
+              <div className="py-5 flex items-baseline justify-between gap-4">
+                <span className="text-xs font-mono uppercase tracking-[0.12em] text-[#666666]">
+                  Direction
+                </span>
+                <span className="text-sm text-[#EAE8E2]">
+                  Oversized & Architectural Silhouettes
+                </span>
+              </div>
+              <div className="py-5 flex items-baseline justify-between gap-4">
+                <span className="text-xs font-mono uppercase tracking-[0.12em] text-[#666666]">
+                  Origin
+                </span>
+                <span className="text-sm text-[#EAE8E2]">
+                  Muscat, Sultanate of Oman
+                </span>
+              </div>
+              <div className="py-5 flex items-baseline justify-between gap-4">
+                <span className="text-xs font-mono uppercase tracking-[0.12em] text-[#666666]">
+                  Ethos
+                </span>
+                <span className="text-sm text-[#EAE8E2]">
+                  Reject the Ordinary
+                </span>
               </div>
             </motion.div>
           </div>

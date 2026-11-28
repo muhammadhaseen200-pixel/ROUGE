@@ -27,11 +27,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               RØGUE
             </span>
             <p className="text-sm text-[#A7A7A7] max-w-sm leading-relaxed">
-              Underground streetwear label conceived in Muscat, Oman. Heavyweight
-              architectural silhouettes built for those who reject the ordinary.
+              Underground streetwear label conceived in Muscat, Oman. Architectural
+              silhouettes built for those who reject the ordinary.
             </p>
             <p className="font-mono text-xs text-[#666666] tracking-[0.08em]">
-              23.5880° N, 58.3829° E · Al Qurum, Muscat
+              23.5880° N, 58.3829° E · Muscat, Oman
             </p>
           </div>
 
@@ -47,7 +47,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={() => onNavigate({ page: 'shop', initialCategory: 'All' })}
                   className="hover:text-[#EAE8E2] transition-colors cursor-pointer"
                 >
-                  Shop Catalogue
+                  Drop 1 Catalogue
                 </button>
               </li>
               <li>
@@ -79,31 +79,22 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   About RØGUE
                 </button>
               </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate({ page: 'contact' })}
-                  className="hover:text-[#EAE8E2] transition-colors cursor-pointer"
-                >
-                  Contact Studio
-                </button>
-              </li>
             </ul>
           </div>
 
           {/* Dispatch List */}
           <div className="md:col-span-4 space-y-4">
             <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#666666]">
-              Private Dispatch
+              Drop 1 Access
             </h3>
             <p className="text-sm text-[#A7A7A7] leading-relaxed">
-              Early access to numbered capsule drops and Muscat studio pop-ups.
+              Register for priority access when Drop 1 releases in Oman.
             </p>
 
             {subscribed ? (
               <div className="flex items-center gap-2.5 py-3 px-4 bg-[#151515] border border-[#EAE8E2]/20 text-xs text-[#EAE8E2]">
                 <Check className="w-4 h-4 text-[#EAE8E2]" aria-hidden="true" />
-                <span>Registered for Drop 03 priority dispatch.</span>
+                <span>Registered for Drop 1 priority access.</span>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="flex items-stretch">
@@ -121,7 +112,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 />
                 <button
                   type="submit"
-                  aria-label="Subscribe to dispatch"
+                  aria-label="Subscribe to Drop 1 access"
                   className="px-4 bg-[#EAE8E2] hover:bg-[#A7A7A7] text-[#080808] flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <ArrowRight className="w-4 h-4" />
@@ -134,7 +125,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         {/* Quiet Copyright Strip */}
         <div className="mt-16 pt-8 border-t border-[#EAE8E2]/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#666666]">
           <p>© {new Date().getFullYear()} RØGUE Muscat. All rights reserved.</p>
-          <p>Prices displayed in Omani Rial (OMR).</p>
+          <p>Drop 1 · Sultanate of Oman</p>
         </div>
       </div>
     </footer>

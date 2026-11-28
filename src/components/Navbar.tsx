@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { Menu, ShoppingBag, X } from 'lucide-react';
+import { ArrowRight, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { RouteView } from '../types';
-import { useCart } from '../context/CartContext';
 
 interface NavbarProps {
   currentRoute: RouteView;
@@ -10,7 +9,6 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
-  const { itemCount, openCart } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems: { label: string; isActive: boolean; route: RouteView }[] = [
@@ -38,11 +36,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
       label: 'About',
       isActive: currentRoute.page === 'about',
       route: { page: 'about' },
-    },
-    {
-      label: 'Contact',
-      isActive: currentRoute.page === 'contact',
-      route: { page: 'contact' },
     },
   ];
 
@@ -92,19 +85,17 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
             ))}
           </nav>
 
-          {/* Zone 3: Single primary action (Shopping Bag) + Mobile Drawer Toggle */}
+          {/* Zone 3: Single primary action (Drop 1) + Mobile Drawer Toggle */}
           <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
-              onClick={openCart}
-              aria-label={`Open shopping bag, ${itemCount} items`}
-              className="inline-flex items-center gap-2.5 min-h-[40px] px-4 py-2 bg-[#151515] hover:bg-[#1E1E1E] border border-[#EAE8E2]/15 text-[#EAE8E2] text-xs font-medium tracking-[0.08em] uppercase transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EAE8E2]"
+              onClick={() =>
+                handleLinkClick({ page: 'shop', initialCategory: 'All', onlyNewArrivals: false })
+              }
+              className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 bg-[#151515] hover:bg-[#EAE8E2] text-[#EAE8E2] hover:text-[#080808] border border-[#EAE8E2]/15 text-xs font-medium tracking-[0.1em] uppercase transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EAE8E2]"
             >
-              <ShoppingBag className="w-4 h-4 text-[#EAE8E2]" aria-hidden="true" />
-              <span>Bag</span>
-              <span className="font-mono tabular-nums text-[#A7A7A7]">
-                ({itemCount})
-              </span>
+              <span>Drop 1</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
 
             <button
@@ -148,9 +139,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
               ))}
               <div className="mt-8 pt-4 text-xs text-[#666666] space-y-1">
                 <p className="text-[#A7A7A7] uppercase tracking-[0.14em]">
-                  RØGUE Studio
+                  RØGUE · Drop 1
                 </p>
-                <p>Al Qurum, Muscat — Sultanate of Oman</p>
+                <p>Muscat — Sultanate of Oman</p>
               </div>
             </nav>
           </motion.div>

@@ -1,11 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, Check, Minus, Plus, Ruler, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Ruler, X } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
 import { RouteView, Size } from '../types';
 import { formatOMR } from '../utils/format';
-import { useCart } from '../context/CartContext';
 import { ProductCard } from '../components/ProductCard';
-import { MagneticButton } from '../components/MagneticButton';
 import { ResilientImage } from '../components/ResilientImage';
 
 interface ProductDetailPageProps {
@@ -18,31 +16,31 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   onNavigate,
 }) => {
   const product = PRODUCTS.find((p) => p.slug === slug) ?? PRODUCTS[0];
-  const { addToCart } = useCart();
 
   const [selectedImageIdx, setSelectedImageIdx] = useState(0);
   const [selectedSize, setSelectedSize] = useState<Size>(
     product.sizes.includes('L') ? 'L' : product.sizes[0]
   );
-  const [quantity, setQuantity] = useState(1);
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
-  const [justAdded, setJustAdded] = useState(false);
+  const [notifyEmail, setNotifyEmail] = useState('');
+  const [notified, setNotified] = useState(false);
 
   useEffect(() => {
     setSelectedImageIdx(0);
     setSelectedSize(product.sizes.includes('L') ? 'L' : product.sizes[0]);
-    setQuantity(1);
-    setJustAdded(false);
+    setNotified(false);
+    setNotifyEmail('');
   }, [product.id, product.sizes]);
 
   const relatedProducts = PRODUCTS.filter(
     (p) => p.id !== product.id && (p.category === product.category || p.isFeatured)
   ).slice(0, 3);
 
-  const handleAdd = () => {
-    addToCart(product, selectedSize, quantity);
-    setJustAdded(true);
-    window.setTimeout(() => setJustAdded(false), 1800);
+  const handleNotifySubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!notifyEmail.trim() || !notifyEmail.includes('@')) return;
+    setNotified(true);
+    setNotifyEmail('');
   };
 
   return (
@@ -56,15 +54,15 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.12em] text-[#A7A7A7] hover:text-[#EAE8E2] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Back to Catalogue</span>
+            <span>Back to Drop 1</span>
           </button>
 
-          <span className="font-mono text-xs text-[#666666] hidden sm:inline">
-            {product.capsule}
+          <span className="font-mono text-xs text-[#666666] uppercase">
+            {product.release}
           </span>
         </div>
 
-        {/* Contiguous Purchase Module: Sticky Gallery Left + Sticky Purchase Module Right */}
+        {/* Sticky Gallery Left + Sticky Details Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left: Product Gallery */}
           <div className="lg:col-span-7 space-y-4">
@@ -103,7 +101,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             )}
           </div>
 
-          {/* Right: Sticky Purchase Details */}
+          {/* Right: Sticky Details & Drop 1 Access */}
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-7">
             <div className="border-b border-[#EAE8E2]/10 pb-6">
               <div className="flex items-center gap-2 text-xs font-mono text-[#A7A7A7] uppercase tracking-[0.1em]">
@@ -117,7 +115,9 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               </h1>
 
               <p className="mt-4 font-mono text-2xl font-medium tabular-nums text-[#EAE8E2]">
-                {formatOMR(product.priceOMR)}
+                {product.priceOMR !== undefined
+                  ? formatOMR(product.priceOMR)
+                  : `${product.release} · Exclusive`}
               </p>
 
               <p className="mt-4 text-sm text-[#A7A7A7] leading-relaxed">
@@ -129,7 +129,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono uppercase tracking-[0.12em] text-[#A7A7A7]">
-                  Select Size — <span className="text-[#EAE8E2]">{selectedSize}</span>
+                  Available Size — <span className="text-[#EAE8E2]">{selectedSize}</span>
                 </span>
                 <button
                   type="button"
@@ -144,83 +144,73 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               <div className="grid grid-cols-5 gap-2">
                 {(['S', 'M', 'L', 'XL', 'XXL'] as Size[]).map((size) => {
                   const available = product.sizes.includes(size);
-                  const isOneSizeOnly =
-                    product.sizes.length === 1 && product.sizes[0] === 'One Size';
-
-                  if (isOneSizeOnly && size !== 'S') return null;
-
-                  const targetSize: Size = isOneSizeOnly ? 'One Size' : size;
-                  const active = selectedSize === targetSize;
+                  const active = selectedSize === size;
 
                   return (
                     <button
-                      key={targetSize}
+                      key={size}
                       type="button"
-                      disabled={!available && !isOneSizeOnly}
+                      disabled={!available}
                       aria-pressed={active}
-                      onClick={() => setSelectedSize(targetSize)}
+                      onClick={() => setSelectedSize(size)}
                       className={`min-h-[44px] px-3 py-2 font-mono text-xs uppercase tracking-[0.08em] border transition-colors cursor-pointer ${
-                        isOneSizeOnly ? 'col-span-5' : ''
-                      } ${
                         active
                           ? 'bg-[#EAE8E2] text-[#080808] border-[#EAE8E2] font-semibold'
-                          : available || isOneSizeOnly
+                          : available
                           ? 'bg-[#151515] text-[#EAE8E2] border-[#EAE8E2]/15 hover:border-[#EAE8E2]/40'
                           : 'bg-[#080808] text-[#666666] border-[#EAE8E2]/5 opacity-40 cursor-not-allowed'
                       }`}
                     >
-                      {targetSize}
+                      {size}
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            {/* Quantity & Add to Cart */}
-            <div className="flex items-stretch gap-3">
-              <div className="inline-flex items-center border border-[#EAE8E2]/20 bg-[#151515]">
-                <button
-                  type="button"
-                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  aria-label="Decrease quantity"
-                  className="w-11 h-12 flex items-center justify-center text-[#A7A7A7] hover:text-[#EAE8E2] cursor-pointer"
-                >
-                  <Minus className="w-4 h-4" />
-                </button>
-                <span className="w-10 text-center font-mono text-sm tabular-nums text-[#EAE8E2]">
-                  {quantity}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setQuantity((q) => q + 1)}
-                  aria-label="Increase quantity"
-                  className="w-11 h-12 flex items-center justify-center text-[#A7A7A7] hover:text-[#EAE8E2] cursor-pointer"
-                >
-                  <Plus className="w-4 h-4" />
-                </button>
-              </div>
+            {/* Drop 1 Priority Notification */}
+            <div className="space-y-3">
+              <p className="text-xs font-mono uppercase tracking-[0.12em] text-[#666666]">
+                Drop 1 Priority Notification ({selectedSize})
+              </p>
 
-              <MagneticButton
-                type="button"
-                onClick={handleAdd}
-                className="flex-1 min-h-[48px] px-6 py-3 bg-[#EAE8E2] hover:bg-[#A7A7A7] text-[#080808] text-xs font-bold tracking-[0.14em] uppercase flex items-center justify-center gap-2 transition-colors cursor-pointer"
-              >
-                {justAdded ? (
-                  <>
-                    <Check className="w-4 h-4" aria-hidden="true" />
-                    <span>Added to Bag</span>
-                  </>
-                ) : (
-                  <span>Add to Bag — {formatOMR(product.priceOMR * quantity)}</span>
-                )}
-              </MagneticButton>
+              {notified ? (
+                <div className="flex items-center gap-2.5 py-3.5 px-4 bg-[#151515] border border-[#EAE8E2]/20 text-xs text-[#EAE8E2]">
+                  <Check className="w-4 h-4 text-[#EAE8E2]" aria-hidden="true" />
+                  <span>
+                    You are on the Drop 1 list for {product.name} ({selectedSize}).
+                  </span>
+                </div>
+              ) : (
+                <form onSubmit={handleNotifySubmit} className="flex items-stretch">
+                  <label htmlFor="pdp-notify-email" className="sr-only">
+                    Email address for Drop 1 notification
+                  </label>
+                  <input
+                    id="pdp-notify-email"
+                    type="email"
+                    required
+                    value={notifyEmail}
+                    onChange={(e) => setNotifyEmail(e.target.value)}
+                    placeholder="Enter email for Drop 1 release"
+                    className="flex-1 min-w-0 bg-[#151515] border border-[#EAE8E2]/15 px-4 py-3 text-sm text-[#EAE8E2] placeholder:text-[#666666] focus:outline-none focus:border-[#EAE8E2]"
+                  />
+                  <button
+                    type="submit"
+                    className="px-5 bg-[#EAE8E2] hover:bg-[#A7A7A7] text-[#080808] text-xs font-bold tracking-[0.12em] uppercase inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <span>Notify Me</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </form>
+              )}
             </div>
 
-            {/* Garment Details & Material Breakdown */}
+            {/* Silhouette & Fit Notes */}
             <div className="pt-4 border-t border-[#EAE8E2]/10 divide-y divide-[#EAE8E2]/10 text-sm">
               <div className="py-4 space-y-1.5">
                 <h2 className="text-xs font-mono uppercase tracking-[0.14em] text-[#666666]">
-                  Description
+                  Silhouette
                 </h2>
                 <p className="text-[#A7A7A7] leading-relaxed">
                   {product.description}
@@ -229,17 +219,9 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
               <div className="py-4 space-y-1.5">
                 <h2 className="text-xs font-mono uppercase tracking-[0.14em] text-[#666666]">
-                  Material & Construction
+                  Fit
                 </h2>
-                <p className="text-[#EAE8E2]">{product.material}</p>
-              </div>
-
-              <div className="py-4 space-y-1.5">
-                <h2 className="text-xs font-mono uppercase tracking-[0.14em] text-[#666666]">
-                  Fit & Care
-                </h2>
-                <p className="text-[#A7A7A7]">{product.fit}</p>
-                <p className="text-xs text-[#666666] pt-1">{product.care}</p>
+                <p className="text-[#EAE8E2]">{product.fit}</p>
               </div>
             </div>
           </div>
@@ -250,7 +232,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           <div className="flex items-end justify-between mb-10">
             <div>
               <p className="font-mono text-xs tracking-[0.18em] text-[#666666] uppercase">
-                Complete the Silhouette
+                More From Drop 1
               </p>
               <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-[0.04em] text-[#EAE8E2]">
                 RELATED PIECES
