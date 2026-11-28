@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Ruler, X } from 'lucide-react';
+import { ArrowLeft, Ruler, X } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
 import { RouteView, Size } from '../types';
 import { formatOMR } from '../utils/format';
@@ -22,26 +22,15 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
     product.sizes.includes('L') ? 'L' : product.sizes[0]
   );
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
-  const [notifyEmail, setNotifyEmail] = useState('');
-  const [notified, setNotified] = useState(false);
 
   useEffect(() => {
     setSelectedImageIdx(0);
     setSelectedSize(product.sizes.includes('L') ? 'L' : product.sizes[0]);
-    setNotified(false);
-    setNotifyEmail('');
   }, [product.id, product.sizes]);
 
   const relatedProducts = PRODUCTS.filter(
     (p) => p.id !== product.id && (p.category === product.category || p.isFeatured)
   ).slice(0, 3);
-
-  const handleNotifySubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!notifyEmail.trim() || !notifyEmail.includes('@')) return;
-    setNotified(true);
-    setNotifyEmail('');
-  };
 
   return (
     <div className="bg-[#080808] text-[#EAE8E2] min-h-screen">
@@ -62,7 +51,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           </span>
         </div>
 
-        {/* Sticky Gallery Left + Sticky Details Right */}
+        {/* Sticky Gallery Left + Sticky Catalogue Details Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left: Product Gallery */}
           <div className="lg:col-span-7 space-y-4">
@@ -101,7 +90,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             )}
           </div>
 
-          {/* Right: Sticky Details & Drop 1 Access */}
+          {/* Right: Sticky Catalogue Specifications */}
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-7">
             <div className="border-b border-[#EAE8E2]/10 pb-6">
               <div className="flex items-center gap-2 text-xs font-mono text-[#A7A7A7] uppercase tracking-[0.1em]">
@@ -125,11 +114,11 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               </p>
             </div>
 
-            {/* Size Selector */}
+            {/* Available Sizes Preview */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono uppercase tracking-[0.12em] text-[#A7A7A7]">
-                  Available Size — <span className="text-[#EAE8E2]">{selectedSize}</span>
+                  Available Sizes — <span className="text-[#EAE8E2]">{selectedSize}</span>
                 </span>
                 <button
                   type="button"
@@ -168,44 +157,6 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               </div>
             </div>
 
-            {/* Drop 1 Priority Notification */}
-            <div className="space-y-3">
-              <p className="text-xs font-mono uppercase tracking-[0.12em] text-[#666666]">
-                Drop 1 Priority Notification ({selectedSize})
-              </p>
-
-              {notified ? (
-                <div className="flex items-center gap-2.5 py-3.5 px-4 bg-[#151515] border border-[#EAE8E2]/20 text-xs text-[#EAE8E2]">
-                  <Check className="w-4 h-4 text-[#EAE8E2]" aria-hidden="true" />
-                  <span>
-                    You are on the Drop 1 list for {product.name} ({selectedSize}).
-                  </span>
-                </div>
-              ) : (
-                <form onSubmit={handleNotifySubmit} className="flex items-stretch">
-                  <label htmlFor="pdp-notify-email" className="sr-only">
-                    Email address for Drop 1 notification
-                  </label>
-                  <input
-                    id="pdp-notify-email"
-                    type="email"
-                    required
-                    value={notifyEmail}
-                    onChange={(e) => setNotifyEmail(e.target.value)}
-                    placeholder="Enter email for Drop 1 release"
-                    className="flex-1 min-w-0 bg-[#151515] border border-[#EAE8E2]/15 px-4 py-3 text-sm text-[#EAE8E2] placeholder:text-[#666666] focus:outline-none focus:border-[#EAE8E2]"
-                  />
-                  <button
-                    type="submit"
-                    className="px-5 bg-[#EAE8E2] hover:bg-[#A7A7A7] text-[#080808] text-xs font-bold tracking-[0.12em] uppercase inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    <span>Notify Me</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                </form>
-              )}
-            </div>
-
             {/* Silhouette & Fit Notes */}
             <div className="pt-4 border-t border-[#EAE8E2]/10 divide-y divide-[#EAE8E2]/10 text-sm">
               <div className="py-4 space-y-1.5">
@@ -222,6 +173,15 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                   Fit
                 </h2>
                 <p className="text-[#EAE8E2]">{product.fit}</p>
+              </div>
+
+              <div className="py-4 space-y-1.5">
+                <h2 className="text-xs font-mono uppercase tracking-[0.14em] text-[#666666]">
+                  Release
+                </h2>
+                <p className="text-[#EAE8E2] font-mono text-xs uppercase tracking-[0.1em]">
+                  {product.release} · Muscat, Oman
+                </p>
               </div>
             </div>
           </div>

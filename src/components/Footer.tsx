@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+import React from 'react';
 import { RouteView } from '../types';
 
 interface FooterProps {
@@ -7,16 +6,6 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
-  const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim() || !email.includes('@')) return;
-    setSubscribed(true);
-    setEmail('');
-  };
-
   return (
     <footer className="border-t border-[#EAE8E2]/10 bg-[#080808] text-[#EAE8E2]">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 py-16 lg:py-20">
@@ -82,43 +71,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </ul>
           </div>
 
-          {/* Dispatch List */}
-          <div className="md:col-span-4 space-y-4">
+          {/* Drop 1 Release Info */}
+          <div className="md:col-span-4 space-y-3">
             <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[#666666]">
-              Drop 1 Access
+              Drop 1 Archive
             </h3>
             <p className="text-sm text-[#A7A7A7] leading-relaxed">
-              Register for priority access when Drop 1 releases in Oman.
+              Digital lookbook and piece catalogue for Drop 1 in Oman.
             </p>
-
-            {subscribed ? (
-              <div className="flex items-center gap-2.5 py-3 px-4 bg-[#151515] border border-[#EAE8E2]/20 text-xs text-[#EAE8E2]">
-                <Check className="w-4 h-4 text-[#EAE8E2]" aria-hidden="true" />
-                <span>Registered for Drop 1 priority access.</span>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="flex items-stretch">
-                <label htmlFor="footer-email" className="sr-only">
-                  Email address
-                </label>
-                <input
-                  id="footer-email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter email address"
-                  className="flex-1 min-w-0 bg-[#151515] border border-[#EAE8E2]/15 px-4 py-3 text-sm text-[#EAE8E2] placeholder:text-[#666666] focus:outline-none focus:border-[#EAE8E2]"
-                />
-                <button
-                  type="submit"
-                  aria-label="Subscribe to Drop 1 access"
-                  className="px-4 bg-[#EAE8E2] hover:bg-[#A7A7A7] text-[#080808] flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </form>
-            )}
+            <p className="font-mono text-xs text-[#EAE8E2] uppercase tracking-[0.1em]">
+              Sizes S — XXL · Omani Rial (OMR)
+            </p>
           </div>
         </div>
 
