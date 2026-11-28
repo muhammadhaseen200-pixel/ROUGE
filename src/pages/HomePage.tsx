@@ -21,8 +21,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         {/* Background Campaign Photography */}
         <div className="absolute inset-0">
           <ResilientImage
-            src="/src/assets/images/hero_rogue_skeleton_1795799752722.jpg"
-            alt="RØGUE Drop 01 skeleton figure wearing oversized charcoal jacket and matte black cargo pants in brutalist desert concrete architecture"
+            src="/src/assets/images/hero_rogue_skeleton_street_1795890087811.jpg"
+            alt="RØGUE Drop 01 hooded skeleton figure with layered silver chains, oversized black hoodie, and baggy distressed denim leaning against concrete pillar"
             loading="eager"
             fallbackLabel="RØGUE Campaign"
             className="w-full h-full object-cover object-center scale-[1.01]"

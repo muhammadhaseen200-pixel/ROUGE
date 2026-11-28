@@ -96,7 +96,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 py-16 lg:py-24">
           <div className="aspect-[16/9] max-h-[540px] w-full overflow-hidden border border-[#EAE8E2]/10 bg-[#151515]">
             <ResilientImage
-              src="/src/assets/images/hero_rogue_skeleton_1795799752722.jpg"
+              src="/src/assets/images/hero_rogue_skeleton_street_1795890087811.jpg"
               alt="RØGUE Campaign wide editorial frame"
               fallbackLabel="RØGUE Muscat"
               className="w-full h-full object-cover"

@@ -16,7 +16,7 @@ const CAPSULES = [
     season: 'Autumn / Winter Muscat',
     description:
       'Inspired by the jagged limestone ridges and raw monolithic concrete rising along the Muscat coast. Sun-faded obsidian jersey, bone mineral dyes, and rigid 14oz acid-washed denim built for deliberate proportion.',
-    image: '/src/assets/images/hero_rogue_skeleton_1795799752722.jpg',
+    image: '/src/assets/images/hero_rogue_skeleton_street_1795890087811.jpg',
     piecesCount: '5 Numbered Silhouettes',
   },
   {

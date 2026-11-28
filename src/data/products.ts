@@ -81,7 +81,7 @@ export const PRODUCTS: Product[] = [
     stockNote: 'Limited Run',
     images: [
       '/src/assets/images/prod_baggy_denim_slate_1795798935395.jpg',
-      '/src/assets/images/hero_rogue_skeleton_1795799752722.jpg',
+      '/src/assets/images/hero_rogue_skeleton_street_1795890087811.jpg',
     ],
   },
   {
@@ -104,7 +104,7 @@ export const PRODUCTS: Product[] = [
     stockNote: 'Core Archive',
     images: [
       '/src/assets/images/prod_cargo_studio_v2_1795799752289.jpg',
-      '/src/assets/images/hero_rogue_skeleton_1795799752722.jpg',
+      '/src/assets/images/hero_rogue_skeleton_street_1795890087811.jpg',
     ],
   },
   {
@@ -126,7 +126,7 @@ export const PRODUCTS: Product[] = [
     isFeatured: true,
     images: [
       '/src/assets/images/prod_overshirt_studio_v2_1795799752803.jpg',
-      '/src/assets/images/hero_rogue_skeleton_1795799752722.jpg',
+      '/src/assets/images/hero_rogue_skeleton_street_1795890087811.jpg',
     ],
   },
   {
